@@ -24,6 +24,10 @@ from .NeomowWorkStatus import NeomowWorkStatus
 from .NeomowLatitude import NeomowLatitude
 from .NeomowLongitude import NeomowLongitude
 from .NeomowGridZone import NeomowGridZone
+from .NeomowLiftMotorTemp import NeomowLiftMotorTemp
+from .NeomowConnectionStateSensor import NeomowConnectionStateSensor
+from .NeomowLastMessageTimestampSensor import NeomowLastMessageTimestampSensor
+from .NeomowLastMessageTypeSensor import NeomowLastMessageTypeSensor
 
 # List of all sensor classes
 ALL_SENSORS = [
@@ -52,6 +56,10 @@ ALL_SENSORS = [
     NeomowLatitude,
     NeomowLongitude,
     NeomowGridZone,
+    NeomowLiftMotorTemp,
+    NeomowConnectionStateSensor,
+    NeomowLastMessageTimestampSensor,
+    NeomowLastMessageTypeSensor,
 ]
 
 __all__ = [
@@ -80,5 +88,9 @@ __all__ = [
     "NeomowLatitude",
     "NeomowLongitude",
     "NeomowGridZone",
+    "NeomowLiftMotorTemp",
+    "NeomowConnectionStateSensor",
+    "NeomowLastMessageTimestampSensor",
+    "NeomowLastMessageTypeSensor",
     "ALL_SENSORS",
 ] 

@@ -6,7 +6,9 @@ A custom integration for Home Assistant that enables communication with Neomow r
 
 - Integration with Neomow robotic lawn mowers
 - Status monitoring
-- Map parsing (in development)
+- Read-only MQTT telemetry hardening for Home Assistant
+- Diagnostics export with redacted payload samples
+- Map and path payload metadata capture for reverse-engineering
 - Customizable sensors and binary sensors
 
 ## Installation
@@ -18,7 +20,7 @@ cd homeassistant/config/custom_components/
 
 2. Clone this repository:
 ```bash
-git clone https://github.com/pjevsen683/neomow-hass.git
+git clone https://github.com/fatbob01/neomow-hass.git
 ```
 
 Note: The `config` folder is located in the same directory as your `configuration.yaml` file.
@@ -26,16 +28,17 @@ Note: The `config` folder is located in the same directory as your `configuratio
 ## Configuration
 
 Go to integrations and search for neomow and add it. then enter your serial number, and how often it should update.
-Later, i will make this more dynamic, e.g. when the battery is full dont poll anymore.
 
-When everything is setup, open your Neomow mobile app to make this integration get the access token and then it should run by self.
+When everything is setup, open your Neomow mobile app so the integration can capture the access token from the incoming heartbeat and continue running on its own.
 
 
 ## Development Status
 
 This integration is currently in early development stages. The following features are implemented:
 - ✅ Status message parsing
-- 🚧 Map parsing (in progress)
+- ✅ Redacted diagnostics export
+- ✅ Bounded map/path payload capture for reverse-engineering
+- 🚧 UI rendering of map payloads
 
 ## Contributing
 
@@ -58,4 +61,4 @@ Use as you please.
 
 ## Support
 
-For support, please [open an issue](https://github.com/pjevsen683/neomow-hass/issues) on GitHub.
+For support, please [open an issue](https://github.com/fatbob01/neomow-hass/issues) on GitHub.

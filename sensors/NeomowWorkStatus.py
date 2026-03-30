@@ -7,9 +7,9 @@ class NeomowWorkStatus(NeomowBaseSensor):
     def __init__(self, coordinator: NeomowCoordinator) -> None:
         """Initialize the work status sensor."""
         super().__init__(coordinator)
-        self._attr_name = f"Neomow {coordinator._device_id} Work Status"
-        self._attr_unique_id = f"neomow_{coordinator._device_id}_work_status"
-        self._attr_object_id = f"neomow_{coordinator._device_id}_work_status"
+        self._attr_name = f"Neomow {coordinator.device_id} Work Status"
+        self._attr_unique_id = f"neomow_{coordinator.device_id}_work_status"
+        self._attr_object_id = f"neomow_{coordinator.device_id}_work_status"
         self._attr_icon = "mdi:robot-mower"
 
     @property
@@ -17,15 +17,17 @@ class NeomowWorkStatus(NeomowBaseSensor):
         """Return the work status."""
         if not self.coordinator.data:
             return None
-        
         status = self.coordinator.data.get("workStatus")
         if status == 0:
             return "Idle"
-        elif status == 1 or status == 5:
+        if status in (1, 5):
             return "Charging"
-        elif status == 2:
+        if status == 2:
             return "Mowing"
-        elif status == 3:
+        if status == 3:
             return "Returning"
-        else:
-            return "Unknown" 
+        if status == 4:
+            return "Paused"
+        if status is None:
+            return None
+        return f"Unknown ({status})"

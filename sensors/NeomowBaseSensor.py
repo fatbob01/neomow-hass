@@ -11,8 +11,8 @@ class NeomowBaseSensor(CoordinatorEntity, SensorEntity):
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, coordinator._device_id)},
-            name=f"Neomow {coordinator._device_id}",
+            identifiers={(DOMAIN, coordinator.device_id)},
+            name=f"Neomow {coordinator.device_id}",
             manufacturer="Neomow",
             model="Neomow Robot Mower",
         )
@@ -20,4 +20,4 @@ class NeomowBaseSensor(CoordinatorEntity, SensorEntity):
     @property
     def available(self) -> bool:
         """Return True if entity is available."""
-        return self.coordinator.data is not None
+        return self.coordinator.has_fresh_status

@@ -7,7 +7,7 @@ from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.const import CONF_SCAN_INTERVAL
 
-from .const import DOMAIN, DEFAULT_SCAN_INTERVAL
+from .const import CONF_DEVICE_ID, CONF_USE_BETA, DEFAULT_SCAN_INTERVAL, DOMAIN
 
 class NeomowConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Neomow."""
@@ -19,9 +19,9 @@ class NeomowConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> FlowResult:
         """Handle the initial step."""
         if user_input is not None:
-            device_id = user_input["device_id"]
+            device_id = user_input[CONF_DEVICE_ID]
             scan_interval = user_input[CONF_SCAN_INTERVAL]
-            use_beta = user_input["use_beta"]
+            use_beta = user_input[CONF_USE_BETA]
             
             # Check if already configured
             await self.async_set_unique_id(device_id)
@@ -30,16 +30,16 @@ class NeomowConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             return self.async_create_entry(
                 title=f"Neomow {device_id}",
                 data={
-                    "device_id": device_id,
+                    CONF_DEVICE_ID: device_id,
                     CONF_SCAN_INTERVAL: scan_interval,
-                    "use_beta": use_beta
+                    CONF_USE_BETA: use_beta,
                 }
             )
 
         return self.async_show_form(
             step_id="user",
             data_schema=vol.Schema({
-                vol.Required("device_id"): str,
+                vol.Required(CONF_DEVICE_ID): str,
                 vol.Required(
                     CONF_SCAN_INTERVAL,
                     default=DEFAULT_SCAN_INTERVAL
@@ -47,6 +47,6 @@ class NeomowConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Coerce(int),
                     vol.Range(min=1)
                 ),
-                vol.Required("use_beta", default=False): bool,
+                vol.Required(CONF_USE_BETA, default=False): bool,
             })
         ) 

@@ -1,6 +1,4 @@
 from homeassistant.components.binary_sensor import BinarySensorEntity
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from ..coordinator import NeomowCoordinator
@@ -14,8 +12,8 @@ class NeomowBaseBinarySensor(CoordinatorEntity, BinarySensorEntity):
         """Initialize the binary sensor."""
         super().__init__(coordinator)
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, coordinator._device_id)},
-            name=f"Neomow {coordinator._device_id}",
+            identifiers={(DOMAIN, coordinator.device_id)},
+            name=f"Neomow {coordinator.device_id}",
             manufacturer="Neomow",
             model="Neomow Robot Mower",
         )
@@ -23,4 +21,4 @@ class NeomowBaseBinarySensor(CoordinatorEntity, BinarySensorEntity):
     @property
     def available(self) -> bool:
         """Return True if entity is available."""
-        return self.coordinator.data is not None
+        return self.coordinator.has_fresh_status

@@ -7,9 +7,9 @@ class NeomowOnlineStatus(NeomowBaseSensor):
     def __init__(self, coordinator: NeomowCoordinator) -> None:
         """Initialize the online status sensor."""
         super().__init__(coordinator)
-        self._attr_name = f"Neomow {coordinator._device_id} Online Status"
-        self._attr_unique_id = f"neomow_{coordinator._device_id}_online"
-        self._attr_object_id = f"neomow_{coordinator._device_id}_online_status"
+        self._attr_name = f"Neomow {coordinator.device_id} Online Status"
+        self._attr_unique_id = f"neomow_{coordinator.device_id}_online"
+        self._attr_object_id = f"neomow_{coordinator.device_id}_online_status"
         self._attr_icon = "mdi:connection"
 
     @property
@@ -17,11 +17,13 @@ class NeomowOnlineStatus(NeomowBaseSensor):
         """Return the online status."""
         if not self.coordinator.data:
             return None
-        
         status = self.coordinator.data.get("onlineStatus")
         if status == 1:
             return "Online"
-        elif status == 3:
+        if status == 3:
             return "Sleeping"
-        else:
-            return "Offline" 
+        if status == 0:
+            return "Offline"
+        if status is None:
+            return None
+        return f"Unknown ({status})"
