@@ -6,7 +6,8 @@
                 "description": "Enter your Neomow device ID",
                 "data": {
                     "device_id": "Device ID",
-                    "scan_interval": "Scan Interval (seconds)"
+                    "scan_interval": "Scan Interval (seconds)",
+                    "use_beta": "Use beta environment"
                 }
             }
         },

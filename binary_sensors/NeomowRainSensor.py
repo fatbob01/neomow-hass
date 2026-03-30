@@ -7,8 +7,8 @@ class NeomowRainSensor(NeomowBaseBinarySensor):
     def __init__(self, coordinator: NeomowCoordinator) -> None:
         """Initialize the rain sensor."""
         super().__init__(coordinator)
-        self._attr_name = f"Neomow {coordinator._device_id} Rain Sensor"
-        self._attr_unique_id = f"{coordinator._device_id}_rain_sensor"
+        self._attr_name = f"Neomow {coordinator.device_id} Rain Sensor"
+        self._attr_unique_id = f"neomow_{coordinator.device_id}_rain_sensor"
         self._attr_device_class = "moisture"
 
     @property
@@ -16,4 +16,4 @@ class NeomowRainSensor(NeomowBaseBinarySensor):
         """Return true if rain is detected."""
         if not self.coordinator.data:
             return False
-        return self.coordinator.data.get("rainSensorStatus") == "1" 
+        return self.coordinator.data.get("rainSensorStatus") == 1

@@ -4,7 +4,16 @@ DOMAIN = "neomow"
 
 # Configuration
 CONF_DEVICE_ID = "device_id"
+CONF_USE_BETA = "use_beta"
 DEFAULT_SCAN_INTERVAL = 10
+
+# Storage
+STORAGE_VERSION = 2
+MAX_SAMPLE_PREVIEW_CHARS = 4096
+
+# Availability
+MIN_MESSAGE_FRESHNESS_SECONDS = 60
+FRESHNESS_MULTIPLIER = 3
 
 # MQTT
 MQTT_BROKER = "neomowx.app.hookii.com"
@@ -16,6 +25,13 @@ BETA_MQTT_BROKER = "neomowx.pre.hookii.com"
 BETA_MQTT_USERNAME = "preHookii"
 BETA_MQTT_PASSWORD = "uN6vK2yR7wM9sY1z"
 
+MQTT_HEARTBEAT_TOPIC = "hookii/heartbeat/app/{device_id}"
+MQTT_DETAILS_TOPIC = "hookii/details/device/{device_id}"
+
 # Reconnection
 MAX_RECONNECT_ATTEMPTS = 5
-RECONNECT_DELAY = 5  # seconds 
+RECONNECT_DELAY = 5
+
+REDACTED_KEYS = {
+    "token",
+}

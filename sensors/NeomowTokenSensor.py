@@ -1,3 +1,5 @@
+from homeassistant.helpers.entity import EntityCategory
+
 from .NeomowBaseSensor import NeomowBaseSensor
 from ..coordinator import NeomowCoordinator
 
@@ -7,11 +9,12 @@ class NeomowTokenSensor(NeomowBaseSensor):
     def __init__(self, coordinator: NeomowCoordinator) -> None:
         """Initialize the sensor."""
         super().__init__(coordinator)
-        self._attr_name = f"Neomow {coordinator._device_id} Token"
-        self._attr_unique_id = f"neomow_{coordinator._device_id}_token"
-        self._attr_object_id = f"neomow_{coordinator._device_id}_token"
+        self._attr_name = f"Neomow {coordinator.device_id} Token"
+        self._attr_unique_id = f"neomow_{coordinator.device_id}_token"
+        self._attr_object_id = f"neomow_{coordinator.device_id}_token"
         self._attr_icon = "mdi:key"
-        self._attr_entity_registry_enabled_default = False  # Hide by default
+        self._attr_entity_category = EntityCategory.DIAGNOSTIC
+        self._attr_entity_registry_enabled_default = False
 
     @property
     def native_value(self):
@@ -19,3 +22,8 @@ class NeomowTokenSensor(NeomowBaseSensor):
         if not self.coordinator.data:
             return None
         return self.coordinator.data.get("token")
+
+    @property
+    def available(self) -> bool:
+        """Return True when the token feed is fresh."""
+        return self.coordinator.has_fresh_message

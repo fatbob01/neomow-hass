@@ -8,9 +8,9 @@ class NeomowLastUpdateSensor(NeomowBaseSensor):
     def __init__(self, coordinator: NeomowCoordinator) -> None:
         """Initialize the last update sensor."""
         super().__init__(coordinator)
-        self._attr_name = f"Neomow {coordinator._device_id} Last Update"
-        self._attr_unique_id = f"neomow_{coordinator._device_id}_last_update"
-        self._attr_object_id = f"neomow_{coordinator._device_id}_last_update"
+        self._attr_name = f"Neomow {coordinator.device_id} Last Update"
+        self._attr_unique_id = f"neomow_{coordinator.device_id}_last_update"
+        self._attr_object_id = f"neomow_{coordinator.device_id}_last_update"
         self._attr_device_class = "timestamp"
 
     @property
@@ -18,7 +18,7 @@ class NeomowLastUpdateSensor(NeomowBaseSensor):
         """Return the last update timestamp."""
         if not self.coordinator.data:
             return None
-        timestamp_str = self.coordinator.data.get("timestamp")
+        timestamp_str = self.coordinator.data.get("last_status_at")
         if timestamp_str:
             try:
                 return datetime.fromisoformat(timestamp_str)

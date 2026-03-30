@@ -7,8 +7,8 @@ class NeomowAlarmSensor(NeomowBaseBinarySensor):
     def __init__(self, coordinator: NeomowCoordinator) -> None:
         """Initialize the alarm sensor."""
         super().__init__(coordinator)
-        self._attr_name = f"Neomow {coordinator._device_id} Alarm"
-        self._attr_unique_id = f"{coordinator._device_id}_alarm"
+        self._attr_name = f"Neomow {coordinator.device_id} Alarm"
+        self._attr_unique_id = f"neomow_{coordinator.device_id}_alarm"
         self._attr_device_class = "problem"
 
     @property
@@ -16,4 +16,4 @@ class NeomowAlarmSensor(NeomowBaseBinarySensor):
         """Return true if there is an alarm."""
         if not self.coordinator.data:
             return False
-        return self.coordinator.data.get("alarm", {"active": "off"}).get("active") == "on"
+        return bool(self.coordinator.data.get("alarm", {"active": False}).get("active"))

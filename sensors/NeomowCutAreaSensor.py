@@ -7,9 +7,9 @@ class NeomowCutAreaSensor(NeomowBaseSensor):
     def __init__(self, coordinator: NeomowCoordinator) -> None:
         """Initialize the cut area sensor."""
         super().__init__(coordinator)
-        self._attr_name = f"Neomow {coordinator._device_id} Cut Area"
-        self._attr_unique_id = f"neomow_{coordinator._device_id}_cut_area"
-        self._attr_object_id = f"neomow_{coordinator._device_id}_cut_area"
+        self._attr_name = f"Neomow {coordinator.device_id} Cut Area"
+        self._attr_unique_id = f"neomow_{coordinator.device_id}_cut_area"
+        self._attr_object_id = f"neomow_{coordinator.device_id}_cut_area"
         self._attr_native_unit_of_measurement = "m²"
         self._attr_device_class = "area"
         self._attr_state_class = "measurement"
@@ -20,4 +20,4 @@ class NeomowCutAreaSensor(NeomowBaseSensor):
         if not self.coordinator.data:
             return None
         device_region_task = self.coordinator.data.get("deviceRegionTask", {})
-        return device_region_task.get("cutArea", 0.0)
+        return device_region_task.get("cutArea")
